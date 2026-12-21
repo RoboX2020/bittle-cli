@@ -54,7 +54,7 @@ Running `python3 sim/stand_sim.py --links` evaluates a planar rigid-body model o
    ```
 2. Apply the patch:
    ```bash
-   patch -p1 < /home/robotics/bittle-cli/firmware/balance_stand.patch
+   patch -p1 < /path/to/bittle-cli/firmware/balance_stand.patch
    ```
 3. Build and upload `OpenCatEsp32.ino` to the BiBoard over USB using Arduino IDE.
 4. Verify in `bittle-cli`:

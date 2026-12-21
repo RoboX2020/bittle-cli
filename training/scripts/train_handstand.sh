@@ -55,11 +55,11 @@ echo "  Continuous:     ${CONTINUOUS}"
 echo "  Domain Rand:    MAX (friction, mass, CoM, inertia, gains, joints, gravity, pushes, noise)"
 echo "=========================================================="
 
-export PATH="/home/robotics/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 export OMNI_KIT_ACCEPT_EULA=YES
 export LD_PRELOAD="/lib/aarch64-linux-gnu/libgomp.so.1${LD_PRELOAD:+:$LD_PRELOAD}"
 
-cd /home/robotics/isaac/IsaacLab
+cd "${ISAACLAB_DIR:-/home/robotics/isaac/IsaacLab}"
 
 if [[ "${CONTINUOUS}" -eq 1 ]]; then
   TARGET_ITERS="${MAX_ITERS}"
@@ -87,7 +87,7 @@ if [[ "${CONTINUOUS}" -eq 1 ]]; then
       echo "[train_handstand] Completed cleanly."
       break
     fi
-    LATEST_CKPT=$(ls -t /home/robotics/isaac/IsaacLab/logs/rsl_rl/bittle_handstand_real/*/model_*.pt 2>/dev/null | head -n 1 || true)
+    LATEST_CKPT=$(ls -t "${ISAACLAB_DIR:-/home/robotics/isaac/IsaacLab}"/logs/rsl_rl/bittle_handstand_real/*/model_*.pt 2>/dev/null | head -n 1 || true)
     DONE_ITER=0
     if [[ "${LATEST_CKPT}" =~ model_([0-9]+)\.pt$ ]]; then
       DONE_ITER="${BASH_REMATCH[1]}"

@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  mock-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install bittle-cli
+        run: pip install -e .
+      - name: Syntax check
+        run: python -m py_compile bittle_cli.py bittle_mix.py mock_bittle.py test_bittle.py sim/stand_sim.py
+      - name: Mock robot test suite
+        run: python test_bittle.py
+
+  firmware-patches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Check patches apply to OpenCatEsp32 at the pinned commit
+        run: |
+          git clone --filter=blob:none https://github.com/PetoiCamp/OpenCatEsp32.git /tmp/OpenCatEsp32
+          cd /tmp/OpenCatEsp32
+          git checkout 84dd6eff307eb2f4af6f9cbdf72f04e7d71beecf
+          patch -p1 --dry-run < "$GITHUB_WORKSPACE/firmware/balance_stand.patch"
+          patch -p1 --dry-run < "$GITHUB_WORKSPACE/firmware/rl_handstand.patch"

@@ -3,7 +3,7 @@
 # Launch TensorBoard for Bittle RL Training Logs
 # ==============================================================================
 
-LOGDIR="/home/robotics/isaac/IsaacLab/logs/rsl_rl"
+LOGDIR="${ISAACLAB_DIR:-/home/robotics/isaac/IsaacLab}/logs/rsl_rl"
 PORT="${1:-6006}"
 
 echo "=========================================================="
@@ -12,5 +12,5 @@ echo "  Log directory: ${LOGDIR}"
 echo "  Web UI:        http://localhost:${PORT}"
 echo "=========================================================="
 
-cd /home/robotics/isaac/IsaacLab
+cd "${ISAACLAB_DIR:-/home/robotics/isaac/IsaacLab}"
 exec uv run tensorboard --logdir "${LOGDIR}" --port "${PORT}" --bind_all

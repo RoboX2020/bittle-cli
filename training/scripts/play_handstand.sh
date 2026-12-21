@@ -34,11 +34,11 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-export PATH="/home/robotics/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 export OMNI_KIT_ACCEPT_EULA=YES
 export LD_PRELOAD="/lib/aarch64-linux-gnu/libgomp.so.1${LD_PRELOAD:+:$LD_PRELOAD}"
 
-cd /home/robotics/isaac/IsaacLab
+cd "${ISAACLAB_DIR:-/home/robotics/isaac/IsaacLab}"
 
 CMD=(uv run isaaclab play --rl_library rsl_rl --task "Isaac-Handstand-Bittle" --num_envs "${NUM_ENVS}")
 
