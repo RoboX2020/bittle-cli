@@ -1,4 +1,54 @@
-# Petoi Bittle Complete Lab, CLI, URDF/USD & Isaac Lab RL Repository
+# bittle-cli: open control, firmware patches and RL for Petoi Bittle
+
+Part of the **OpenBots** family (working name): open, flashable firmware and tools for the robots people already own.
+
+Drive a Petoi Bittle or Bittle X from your terminal over Bluetooth, USB or Wi-Fi, chain moves into combos, test everything against a mock robot with no hardware, patch the OpenCatEsp32 firmware for new behaviours, and train policies in Isaac Lab. A 6-lab course takes students from first commands to sim-to-real.
+
+<!-- Demo slot: hero GIF of the CLI driving a real Bittle (see "Demo media" below) -->
+
+## Tested on
+
+| What | Where it ran | Result |
+| --- | --- | --- |
+| `bittle-cli` over BLE | Real Bittle X (`PetoiBLE-4CB5`) | Scan, connect and combos work, with a gyro guard around risky moves |
+| `mock_bittle.py` + `test_bittle.py` | Laptop, no robot | 10 of 10 tests pass (also run in CI) |
+| `Isaac-Velocity-Flat-Bittle` | Isaac Lab simulation | Walks with no falls over 73.7M steps |
+| `Isaac-Handstand-Bittle` | Isaac Lab simulation | 83% hold rate under heavy domain randomization |
+| `balance_stand.patch`, `rl_handstand.patch` | OpenCatEsp32 at commit `84dd6ef` | Patches apply cleanly (checked in CI); **not yet flashed to a robot** |
+
+## Quick start (no robot needed)
+
+```bash
+git clone https://github.com/RoboX2020/bittle-cli.git && cd bittle-cli
+pip install -e .
+python3 test_bittle.py          # starts the mock robot and runs the test suite
+bittle list                     # see the built-in combos
+```
+
+With a robot: `bittle scan`, then `bittle --ble`. Full setup is below; firmware is in [docs/FLASHING.md](docs/FLASHING.md).
+
+| Guide | For |
+| --- | --- |
+| [docs/FLASHING.md](docs/FLASHING.md) | Patching and flashing OpenCatEsp32, and going back to stock |
+| [docs/SAFETY.md](docs/SAFETY.md) | Before you run risky moves on a real robot |
+| [labs/](labs/README.md) | The 6-module course |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, tests, hardware reports |
+
+## Demo media
+
+| Slot | Current file | Wanted |
+| --- | --- | --- |
+| Hero clip | none | 5 to 10 s GIF of `bittle --ble play flipShow` on a real robot |
+| Sim vs real | `assets/images/` screenshots | Side-by-side Isaac Lab and real clip of the same move |
+| Course preview | `labs/media/` | One image per lab |
+
+## License and credits
+
+No license file yet, so all rights are reserved by the authors until one is added. The firmware patches modify [OpenCatEsp32](https://github.com/PetoiCamp/OpenCatEsp32) and OpenCat by Petoi (MIT, Rongzhong Li). `training/legacy_isaac_sim_4_5/` comes from Dafodilrat/Bittle-IsaacSim. Bittle is a trademark of Petoi; this project isn't affiliated with Petoi.
+
+---
+
+## Full repository guide
 
 End-to-end robotics repository for **Petoi Bittle / Bittle X** (`OpenCatEsp32`): terminal controller (`bittle-cli`), motion fusion engine, mock hardware simulator, closed-loop two-leg firmware patch, URDF/USD models, Isaac Sim/Isaac Lab locomotion & **1:1 real-scale Handstand RL with Maximum Domain Randomization**, and a **6-module hands-on Lab Curriculum** containing all data, images, configs, checkpoints, and logs from this workstation.
 
@@ -38,7 +88,7 @@ A general learning course from fundamentals to a project. Start with the mock; p
 
 ---
 
-## Quick Start
+## Detailed setup
 
 ### 1. Install `bittle-cli`
 ```bash

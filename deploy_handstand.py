@@ -18,16 +18,19 @@ import time
 from collections import deque
 from pathlib import Path
 
+import os
+
 import numpy as np
 import serial
 import torch
 
+_ISAACLAB_DIR = os.environ.get("ISAACLAB_DIR", "/home/robotics/isaac/IsaacLab")
 DEFAULT_POLICY = (
-    "/home/robotics/isaac/IsaacLab/logs/rsl_rl/bittle_handstand_real/"
+    _ISAACLAB_DIR + "/logs/rsl_rl/bittle_handstand_real/"
     "2026-11-25_16-33-26/exported/policy.pt"
 )
 DEFAULT_CKPT = (
-    "/home/robotics/isaac/IsaacLab/logs/rsl_rl/bittle_handstand_real/"
+    _ISAACLAB_DIR + "/logs/rsl_rl/bittle_handstand_real/"
     "2026-11-25_16-33-26/model_2499.pt"
 )
 

@@ -78,11 +78,11 @@ echo "  Max Iterations: ${MAX_ITERS}"
 echo "  RL Library:     ${RL_LIB}"
 echo "=========================================================="
 
-export PATH="/home/robotics/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 export OMNI_KIT_ACCEPT_EULA=YES
 export LD_PRELOAD="/lib/aarch64-linux-gnu/libgomp.so.1${LD_PRELOAD:+:$LD_PRELOAD}"
 
-cd /home/robotics/isaac/IsaacLab
+cd "${ISAACLAB_DIR:-/home/robotics/isaac/IsaacLab}"
 
 exec uv run isaaclab train \
   --rl_library "${RL_LIB}" \

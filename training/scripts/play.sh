@@ -53,11 +53,11 @@ done
 TERRAIN_CAP="$(tr '[:lower:]' '[:upper:]' <<< "${TERRAIN:0:1}")${TERRAIN:1}"
 TASK="Isaac-Velocity-${TERRAIN_CAP}-Bittle"
 
-export PATH="/home/robotics/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 export OMNI_KIT_ACCEPT_EULA=YES
 export LD_PRELOAD="/lib/aarch64-linux-gnu/libgomp.so.1${LD_PRELOAD:+:$LD_PRELOAD}"
 
-cd /home/robotics/isaac/IsaacLab
+cd "${ISAACLAB_DIR:-/home/robotics/isaac/IsaacLab}"
 
 CMD=(uv run isaaclab play --rl_library rsl_rl --task "${TASK}" --num_envs "${NUM_ENVS}")
 
